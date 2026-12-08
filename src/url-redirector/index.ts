@@ -620,7 +620,7 @@ export default [
       // direct navigation (`doc`/main_frame) -- intentional: both hosts force a non-HTML
       // content type with nosniff, so a redirected navigation cannot execute as a page.
       base: '||raw.githubusercontent.com^',
-      from: 'raw.githubusercontent.com/[non_path_segment]/[non_path_segment]/[git_ref]/',
+      from: 'raw.githubusercontent.com/[non_path_segment]/[non_path_segment]/[git_ref]/[no_token_query]',
       to: 'cdn.jsdelivr.net/gh/$1/$2@$3/',
       modifiers: ['~script', '~xhr', '~css'],
       // NOTE: `domain=` matches the *document* hostname ($docHostname), and on a top-level
@@ -656,6 +656,24 @@ export default [
         [
           'https://raw.githubusercontent.com/foo/bar/refs/pull/123/head/img.png',
           'https://raw.githubusercontent.com/foo/bar/refs/pull/123/head/img.png'
+        ],
+        // private repo raw URLs carry a signed `token` query param and must not be redirected (or leaked) to jsDelivr
+        [
+          'https://raw.githubusercontent.com/foo/private-repo/main/img.png?token=GHSAT0AAAAAEXAMPLE',
+          'https://raw.githubusercontent.com/foo/private-repo/main/img.png?token=GHSAT0AAAAAEXAMPLE'
+        ],
+        [
+          'https://raw.githubusercontent.com/foo/private-repo/refs/heads/main/img.png?raw=1&token=GHSAT0AAAAAEXAMPLE',
+          'https://raw.githubusercontent.com/foo/private-repo/refs/heads/main/img.png?raw=1&token=GHSAT0AAAAAEXAMPLE'
+        ],
+        // unrelated query params or hash fragments should still redirect
+        [
+          'https://raw.githubusercontent.com/foo/bar/main/img.png?mytoken=1',
+          'https://cdn.jsdelivr.net/gh/foo/bar@main/img.png?mytoken=1'
+        ],
+        [
+          'https://raw.githubusercontent.com/foo/bar/main/img.png#?token=1',
+          'https://cdn.jsdelivr.net/gh/foo/bar@main/img.png#?token=1'
         ]
       ]
     },

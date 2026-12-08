@@ -25,7 +25,10 @@ const REGEX_SHORTHANDS = { // NEEDS TO BE ENTIRELY GROUPED for replace with $1, 
   // GitHub serves a ref as both "<ref>" and "refs/heads/<ref>" (or "refs/tags/<ref>"),
   // capturing just the bare ref either way. (?!refs/) leaves namespaces that have no
   // jsDelivr equivalent (e.g. refs/pull/) unmatched.
-  '[git_ref]': /(?:refs\/(?:heads|tags)\/)?((?!refs\/)[^/]+)/.source
+  '[git_ref]': /(?:refs\/(?:heads|tags)\/)?((?!refs\/)[^/]+)/.source,
+  // Non-capturing zero-width assertion (does not shift $1/$2/... indices): skips URLs
+  // carrying a `token=` query param (e.g. GitHub private repo raw URLs).
+  '[no_token_query]': /(?![^?#]*\?(?:[^#]*&)?token=)/.source
 } as const;
 
 function escapeForUriTransform(value: string) {
