@@ -18,21 +18,21 @@
     "foxts": "^5.9.2",
     "hntrie": "^1.2.0",
     "picocolors": "^1.1.1",
-    "tldts": "^7.6.6",
+    "tldts": "^7.6.9",
     "undici": "^8.14.1"
   },
   "devDependencies": {
-    "@eslint-sukka/node": "^9.3.0",
-    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@eslint-sukka/node": "^9.3.2",
+    "@rollup/plugin-node-resolve": "^16.1.0",
     "@swc-node/register": "^1.12.1",
-    "@swc/core": "^1.16.30",
-    "@types/node": "^24.19.4",
-    "eslint": "^10.16.0",
-    "eslint-config-sukka": "^9.3.0",
-    "eslint-formatter-sukka": "^9.3.0",
-    "rollup": "^4.70.0",
+    "@swc/core": "^1.16.31",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-config-sukka": "^9.3.2",
+    "eslint-formatter-sukka": "^9.3.2",
+    "rollup": "^4.71.1",
     "rollup-plugin-swc3": "^0.12.3",
     "typescript": "^6.0.3"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.30.1"
 }
