@@ -320,6 +320,8 @@ fulicat.com##+js(set, LA.init, noopFunc)
 /AWSC/fireyejs/*/fireyejs.js
 /AWSC/nc/*/nc.js
 ||dazn.com/gtg/metrics
+||make.fun/api/telemetry
+||dsv.accor.com^
 
 ||gstatic.olympics.com/s3/ddna/ddna-analytics.js$redirect=noop.js
 

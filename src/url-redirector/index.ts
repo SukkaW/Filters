@@ -882,7 +882,9 @@ export default [
 
       'storage.googleapis.com/intervals-icu-images/',
 
-      'd3g0gp89917ko0.cloudfront.net' // wikidot
+      'd3g0gp89917ko0.cloudfront.net', // wikidot
+
+      'rule34xyz.b-cdn.net'
     ] as const).map(host => ({
       base: '||' + host + (host.includes('/') ? '' : '^'),
       from: host,
